@@ -17,3 +17,5 @@ public class WordForm {
         this.word = word;
     }
 }
+
+
