@@ -1,10 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>ABC Blocks</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
+
+<header>
+    <h1>ABC Blocks</h1>
+</header>
+
+<main>
+    <form th:action="@{/process}" th:object="${wordForm}" method="post">
+        <label>Enter a word (1–10 characters):</label>
+        <input type="text" th:field="*{word}">
+        <div class="error" th:if="${#fields.hasErrors('word')}" th:errors="*{word}"></div>
+
+        <button type="submit">Process</button>
+        <a th:href="@{/reset}">Reset</a>
+    </form>
+
+    <section class="output">
+        <div th:if="${images == null}">
+            <img th:src="@{/images/block_heart.png}" alt="Heart">
+        </div>
+
+        <div th:if="${images != null}">
+            <span th:each="img : ${images}">
+                <span th:if="${img == null}" class="space"></span>
+                <img th:if="${img != null}" th:src="@{'/images/' + ${img}}" alt="">
+            </span>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Created by Maaz Mahmood</p>
+</footer>
 
 </body>
 </html>

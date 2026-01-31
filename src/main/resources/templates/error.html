@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
+
+<header>
+    <h1>Error</h1>
+</header>
+
+<main>
+    <p th:text="${message}"></p>
+    <a th:href="@{/}">Return Home</a>
+</main>
+
+<footer>
+    <p>Created by Maaz Mahmood</p>
+</footer>
 
 </body>
 </html>
